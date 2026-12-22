@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fashion Insider — Udaipur</title>
+<meta name="claude:search" content="A demo e-commerce storefront for Fashion Insider, an Udaipur clothing shop selling hand block-printed Indian shirts such as Ajrakh, Kalamkari, Bagru and Bandhani to visitors. Shoppers browse a product grid, filter by print and sleeve, open a quick view, pick a size and add to a cart, with prices shown in rupees, dollars or euros. White and indigo pages with madder-red accents and a faint Qivalabs demo watermark, like an online boutique or Shopify-style shop.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1226);--alt:light-dark(#eef0fb,#171b38);--ink:light-dark(#141733,#eceefa);--mute:light-dark(#555a7a,#a9adc9);--ind:light-dark(#23349e,#7f8ff0);--indbg:#1d2a86;--red:#c0262d;--line:light-dark(#dde0f0,#2a2f55);--card:light-dark(#fff,#151935)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,46px)}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:700}
+.btn.ghost{background:transparent;border:2px solid currentColor;color:inherit}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#wm{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='220'%3E%3Ctext x='20' y='130' transform='rotate(-24 170 110)' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='%23808080'%3EQivalabs%20%C2%B7%20Demo%3C/text%3E%3C/svg%3E")}
+#badge{position:fixed;right:12px;bottom:12px;z-index:91;background:#141733;color:#fff;font-size:13px;padding:8px 14px;border-radius:999px;box-shadow:0 6px 20px #0004;text-decoration:none}
+#badge b{color:#ffb4b7}
+.strip{background:var(--red);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.logo{font-family:"Rozha One",serif;font-size:26px;text-decoration:none;color:var(--ind);white-space:nowrap}
+.logo span{color:var(--red)}
+nav{display:flex;gap:22px;margin-left:auto;font-weight:500}
+nav a{text-decoration:none;padding:10px 0}nav a:hover{color:var(--red)}
+.hd-r{display:flex;gap:10px;align-items:center}
+select{font:inherit;font-size:16px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 10px}
+#cartBtn{position:relative;height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--ind);color:#fff;font-weight:700;display:flex;gap:8px;align-items:center}
+#cartBtn i{font-style:normal;background:var(--red);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px}
+@media(max-width:860px){nav{display:none}.hd-r{margin-left:auto}.logo{font-size:22px}}
+</style>
+<div id="wm" aria-hidden="true"></div>
+<a id="badge" href="#top">Demo website by <b>Qivalabs</b></a>
+<div class="strip">Delivered to your Udaipur hotel the same day · Worldwide shipping for travellers</div>
+<header id="top"><div class="wrap">
+  <a class="logo" href="#top">Fashion <span>Insider</span></a>
+  <nav><a href="#shop">Men</a><a href="#women">Women</a><a href="#prints">Know the prints</a><a href="#visit">Visit us</a></nav>
+  <div class="hd-r">
+    <select id="cur" aria-label="Currency"><option value="INR">₹ INR</option><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option></select>
+    <button id="cartBtn" aria-label="Open bag">Bag <i id="cnt">0</i></button>
+  </div>
+</div></header>
+
+<style>
+.hero{background:var(--indbg);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:48px;padding-bottom:48px}
+.hero h1{font-size:clamp(40px,6.4vw,76px)}
+.hero h1 em{font-style:normal;color:#ffb4b7}
+.hero p{font-size:18px;max-width:34em;color:#dfe3ff}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero .ghost{color:#fff}
+.pics{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;height:min(560px,70vh)}
+.pics img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.pics div{display:grid;gap:12px;grid-template-rows:1fr 1fr;min-height:0}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;font-size:14px;color:#c9cff8}
+.facts b{display:block;font-family:"Rozha One",serif;font-size:30px;color:#fff;font-weight:400}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.pics{height:420px}}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Hand block-printed in Rajasthan. <em>Picked up in Udaipur.</em></h1>
+    <p>Ajrakh, Kalamkari, Bagru and Bandhani shirts in pure cotton, made for the lake-city heat and for taking a piece of India home.</p>
+    <div class="ctas"><a class="btn" href="#shop" style="display:inline-grid;place-items:center;text-decoration:none">Shop men's shirts</a><a class="btn ghost" href="#prints" style="display:inline-grid;place-items:center;text-decoration:none">What each print means</a></div>
+    <div class="facts"><div><b>20</b>prints in this edit</div><div><b>100%</b>cotton</div><div><b>S–3XL</b>sizes</div></div>
+  </div>
+  <div class="pics">
+    <img src="img/p02.jpg" alt="Model in the folk patchwork shirt inside the Fashion Insider store">
+    <div><img src="img/p03.jpg" alt="Blue paisley shirt worn in store"><img src="img/p05.jpg" alt="Mandala patchwork half-sleeve shirt"></div>
+  </div>
+</div></section>
+
+<style>
+.perks{border-bottom:1px solid var(--line)}
+.perks .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:26px;padding-bottom:26px}
+.perks b{display:block;color:var(--ind)}
+.perks span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.perks .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="perks"><div class="wrap">
+  <div><b>Hotel delivery</b><span>Order by 2 pm, we bring it to your hotel or haveli in Udaipur the same evening.</span></div>
+  <div><b>Ships home</b><span>Tracked shipping to the US, UK, Europe and Australia.</span></div>
+  <div><b>Try in store</b><span>Reserve online, try it on at our Udaipur shop, pay only if it fits.</span></div>
+  <div><b>Easy sizing</b><span>Indian sizes with US and EU equivalents on every product.</span></div>
+</div></section>
+
+<style>
+#shop{padding:64px 0 40px}
+.shop-hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.shop-hd p{margin:8px 0 0;color:var(--mute)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px}
+.chips button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ind);color:#fff;border-color:var(--ind)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 20px}
+.card{display:flex;flex-direction:column}
+.card .ph{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--alt);border:0;padding:0}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card .ph:hover img{transform:scale(1.04)}
+.tag{position:absolute;left:10px;top:10px;background:#fff;color:#141733;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.tag.new{background:var(--red);color:#fff}
+.card h3{font-family:"DM Sans",sans-serif;font-weight:700;font-size:17px;margin:12px 0 2px;line-height:1.3}
+.card .meta{font-size:14px;color:var(--mute)}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:10px}
+.price{font-weight:700;font-size:18px;color:var(--ind)}
+.add{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ind);background:transparent;color:var(--ind);font-weight:700}
+.add:hover{background:var(--ind);color:#fff}
+.note{font-size:13px;color:var(--mute);margin-top:26px}
+</style>
+<section id="shop"><div class="wrap">
+  <div class="shop-hd">
+    <div><h2>Men's printed shirts</h2><p id="count"></p></div>
+    <select id="sort" aria-label="Sort"><option value="f">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Demo store: product names and prices are sample values. Currency conversions are approximate.</p>
+</div></section>
+
+<style>
+#women{background:var(--red);color:#fff;padding:64px 0}
+#women .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+#women p{font-size:18px;color:#ffe3e4}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cats div{background:#ffffff1f;border:1px solid #ffffff40;border-radius:14px;padding:18px}
+.cats b{display:block;font-family:"Rozha One",serif;font-weight:400;font-size:22px}
+.cats span{font-size:14px;color:#ffe3e4}
+form.nt{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+form.nt input{flex:1 1 220px;height:48px;border-radius:999px;border:0;padding:0 18px;font:inherit;font-size:16px}
+form.nt .btn{background:#141733}
+#ntMsg{font-weight:700;min-height:1.5em;margin-top:10px}
+@media(max-width:860px){#women .wrap{grid-template-columns:1fr}}
+</style>
+<section id="women"><div class="wrap">
+  <div>
+    <h2>The women's edit arrives soon</h2>
+    <p>Block-printed kurtas, Bandhani dupattas, Ajrakh co-ord sets and Leheriya sarees, cut from the same hand-printed cottons as our shirts.</p>
+    <form class="nt" id="nt"><input type="email" id="ntMail" required placeholder="Your email" aria-label="Email"><button class="btn">Tell me when it's live</button></form>
+    <div id="ntMsg" role="status"></div>
+  </div>
+  <div class="cats">
+    <div><b>Kurtas</b><span>Straight and A-line, cotton and mulmul</span></div>
+    <div><b>Dupattas</b><span>Bandhani and Leheriya tie-dye</span></div>
+    <div><b>Co-ord sets</b><span>Ajrakh and Dabu prints</span></div>
+    <div><b>Sarees</b><span>Kota doria and block print</span></div>
+  </div>
+</div></section>
+
+<style>
+#prints{padding:70px 0;background:var(--alt)}
+#prints .lead{color:var(--mute);max-width:40em;margin:10px 0 30px}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.pc{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.pc img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.pc div{padding:18px 20px 22px}
+.pc h3{font-size:26px;color:var(--ind)}
+.pc small{display:block;color:var(--red);font-weight:700;margin:6px 0}
+.pc p{margin:0;font-size:15px;color:var(--mute)}
+</style>
+<section id="prints"><div class="wrap">
+  <h2>Know the prints you're taking home</h2>
+  <p class="lead">Every pattern in the shop comes from a craft tradition with its own region, dyes and story. Here is what to look for.</p>
+  <div class="pg" id="pg"></div>
+</div></section>
+
+<style>
+#size{padding:70px 0}
+#size .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+#size p{color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--ind);font-weight:700}
+@media(max-width:860px){#size .wrap{grid-template-columns:1fr}}
+</style>
+<section id="size"><div class="wrap">
+  <div><h2>Size guide for travellers</h2><p>Our shirts follow Indian sizing, which runs about one size smaller than US and European labels. If you're between sizes, go up for a relaxed holiday fit.</p></div>
+  <table>
+    <thead><tr><th>Ours</th><th>Chest (in)</th><th>US / UK</th><th>EU</th></tr></thead>
+    <tbody id="sz"></tbody>
+  </table>
+</div></section>
+
+<style>
+#visit{background:var(--indbg);color:#fff;padding:70px 0}
+#visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+#visit p{color:#dfe3ff;font-size:17px}
+#visit img{border-radius:18px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.vl{display:grid;gap:14px;margin-top:20px}
+.vl div{border-top:1px solid #ffffff33;padding-top:12px}
+.vl b{display:block;color:#ffb4b7;font-size:14px}
+@media(max-width:860px){#visit .wrap{grid-template-columns:1fr}}
+</style>
+<section id="visit"><div class="wrap">
+  <div>
+    <h2>Come see the colours in person</h2>
+    <p>Walk in between the City Palace and the ghats, try everything on, and we'll pack it flat for your suitcase.</p>
+    <div class="vl">
+      <div><b>Store</b>Fashion Insider, Udaipur, Rajasthan</div>
+      <div><b>Hours</b>Open daily, 10 am – 9 pm (sample hours)</div>
+      <div><b>WhatsApp orders</b>Message us a screenshot and your hotel name</div>
+    </div>
+  </div>
+  <img src="img/p04.jpg" alt="Inside the Fashion Insider store with shelves of printed fabric">
+</div></section>
+
+<style>
+footer{padding:40px 0 70px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .logo{font-size:22px}
+</style>
+<footer><div class="wrap">
+  <div><a class="logo" href="#top">Fashion <span>Insider</span></a><div>Hand-printed Indian wear · Udaipur</div></div>
+  <div>Demo website designed and built by <b style="color:var(--ind)">Qivalabs</b> · Not a live store</div>
+</div></footer>
+
+<style>
+.ov{position:fixed;inset:0;background:#0009;z-index:100;display:none}
+.ov.on{display:block}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:101;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+#drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:28px}
+.x{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px}
+#items{flex:1;overflow:auto;padding:10px 20px}
+.it{display:grid;grid-template-columns:72px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.it img{width:72px;height:92px;object-fit:cover;border-radius:8px}
+.it b{display:block;font-size:15px}.it span{font-size:13px;color:var(--mute)}
+.qty{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qty button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.df{padding:18px 20px;border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-bottom:12px}
+.df .btn{width:100%}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+#qv{position:fixed;z-index:101;inset:0;display:none;place-items:center;padding:16px}
+#qv.on{display:grid}
+.qb{background:var(--bg);border-radius:18px;max-width:880px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative}
+.qb>img{width:100%;height:100%;object-fit:cover;max-height:92vh}
+.qi{padding:28px}
+.qi h3{font-size:32px;margin:8px 0}
+.qi p{color:var(--mute)}
+.qb .x{position:absolute;right:12px;top:12px;background:var(--bg)}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 20px}
+.sizes button{min-width:52px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.sizes button[aria-pressed=true]{background:var(--ind);border-color:var(--ind);color:#fff}
+@media(max-width:700px){.qb{grid-template-columns:1fr}.qb>img{max-height:50vh}}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#141733;color:#fff;padding:12px 20px;border-radius:999px;z-index:120;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.on{opacity:1}
+</style>
+<div class="ov" id="ov"></div>
+<aside id="drawer" aria-label="Shopping bag">
+  <div class="dh"><h3>Your bag</h3><button class="x" id="cx" aria-label="Close bag">×</button></div>
+  <div id="items"></div>
+  <div class="df"><div class="tot"><span>Subtotal</span><span id="sub"></span></div><button class="btn" id="co">Checkout</button><p id="coMsg" style="font-size:14px;color:var(--mute);margin:10px 0 0"></p></div>
+</aside>
+<div id="qv" role="dialog" aria-modal="true" aria-label="Product details"><div class="qb" id="qb"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const P=[
+ {n:"Pichola Blue Paisley",t:"Hand-painted paisley",c:"floral",s:"full",p:1899,i:3,tag:"Bestseller"},
+ {n:"Gulab Night Floral",t:"Rose print on navy",c:"floral",s:"full",p:1599,i:7,x:4},
+ {n:"Mewar Patchwork Folk",t:"Folk-art patchwork",c:"folk",s:"full",p:2199,i:1,x:2,tag:"New"},
+ {n:"Kalamkari Mosaic",t:"Kalamkari patchwork",c:"kalamkari",s:"full",p:2099,i:6},
+ {n:"Mandala Patchwork",t:"Mandala and floral panels",c:"folk",s:"half",p:1699,i:5},
+ {n:"Indigo Bagru Buti",t:"Bagru block print",c:"block",s:"full",p:1499,i:8},
+ {n:"Haathi Indigo",t:"Elephant block print",c:"block",s:"full",p:1399,i:9,tag:"Bestseller"},
+ {n:"Kairi Block Print",t:"Mango-motif block print",c:"block",s:"full",p:1499,i:10},
+ {n:"Jungle Safari Folk",t:"Parrots, sun and leopards",c:"folk",s:"full",p:1799,i:11,tag:"New"},
+ {n:"Rajwada Maroon",t:"Palace-inspired paisley",c:"floral",s:"full",p:1699,i:12},
+ {n:"Royal Kairi Navy",t:"Large Kashmiri paisley",c:"floral",s:"full",p:1799,i:13},
+ {n:"Ajrakh Red Buti",t:"Ajrakh small motif",c:"ajrakh",s:"half",p:1299,i:14},
+ {n:"Bandhani Teal Wave",t:"Bandhani-dot print",c:"bandhani",s:"half",p:1299,i:15},
+ {n:"Kathakali Faces",t:"Kathakali masks",c:"folk",s:"half",p:1599,i:16,tag:"New"},
+ {n:"Ajrakh Patchwork",t:"Ajrakh panels",c:"ajrakh",s:"half",p:1499,i:17},
+ {n:"Rust Ajrakh Jaal",t:"Ajrakh lattice",c:"ajrakh",s:"full",p:1599,i:18},
+ {n:"Marwari Horse",t:"Horse medallion print",c:"folk",s:"full",p:1699,i:19},
+ {n:"Mustard Kalamkari",t:"Kalamkari florals",c:"kalamkari",s:"full",p:1799,i:20}
+];
+const C=[["all","All"],["full","Full sleeve"],["half","Half sleeve"],["ajrakh","Ajrakh"],["kalamkari","Kalamkari"],["block","Bagru & block"],["bandhani","Bandhani"],["folk","Folk art"],["floral","Florals & paisley"]];
+const PR=[
+ {h:"Ajrakh",r:"Kutch & Barmer",i:17,d:"Geometric stars and lattices printed in madder red and indigo, built up over many rounds of resist printing, dyeing and washing."},
+ {h:"Kalamkari",r:"Andhra Pradesh",i:20,d:"Its name means 'pen work': flowing vines, flowers and figures, first drawn by hand and now also carved into blocks."},
+ {h:"Bagru",r:"Near Jaipur, Rajasthan",i:9,d:"Small repeating motifs such as elephants and buds, stamped with carved teak blocks using natural dyes and mud resist."},
+ {h:"Bandhani",r:"Rajasthan & Gujarat",i:15,d:"Tiny dots made by tying cloth into knots before dyeing. Our shirts carry the dot pattern as a print."},
+ {h:"Kathakali",r:"Kerala",i:16,d:"The painted faces of Kerala's classical dance-drama, with green for heroes and red for fiery characters."}
+];
+const SZ=[["S (38)","38–39","XS","44"],["M (40)","40–41","S","46"],["L (42)","42–43","M","48"],["XL (44)","44–45","L","50"],["XXL (46)","46–47","XL","52"],["3XL (48)","48–49","XXL","54"]];
+const R={INR:[1,"₹"],USD:[1/89,"$"],EUR:[1/103,"€"],GBP:[1/118,"£"]};
+const $=s=>document.querySelector(s);
+const img=n=>`img/p${String(n).padStart(2,"0")}.jpg`;
+let cur="INR",cat="all",sort="f",cart=[];
+try{cart=JSON.parse(localStorage.getItem("fi-cart")||"[]");cur=localStorage.getItem("fi-cur")||"INR"}catch(e){}
+$("#cur").value=cur;
+const fmt=v=>{const [r,s]=R[cur];const x=v*r;return s+(cur=="INR"?Math.round(x).toLocaleString("en-IN"):x.toFixed(x<100?2:0))};
+const save=()=>{try{localStorage.setItem("fi-cart",JSON.stringify(cart));localStorage.setItem("fi-cur",cur)}catch(e){}};
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800)}
+
+$("#chips").innerHTML=C.map(([k,l])=>`<button data-c="${k}" aria-pressed="${k==cat}">${l}</button>`).join("");
+$("#pg").innerHTML=PR.map(p=>`<div class="pc"><img src="${img(p.i)}" alt="${p.h} print shirt" loading="lazy"><div><h3>${p.h}</h3><small>${p.r}</small><p>${p.d}</p></div></div>`).join("");
+$("#sz").innerHTML=SZ.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+
+function grid(){
+ let L=P.map((p,k)=>({...p,k})).filter(p=>cat=="all"||p.c==cat||p.s==cat);
+ if(sort=="lo")L.sort((a,b)=>a.p-b.p);if(sort=="hi")L.sort((a,b)=>b.p-a.p);
+ $("#count").textContent=`${L.length} shirt${L.length==1?"":"s"} · hand block-printed cotton`;
+ $("#grid").innerHTML=L.map(p=>`<article class="card"><button class="ph" data-q="${p.k}" aria-label="Quick view ${p.n}"><img src="${img(p.i)}" alt="${p.n} shirt" loading="lazy">${p.tag?`<span class="tag ${p.tag=="New"?"new":""}">${p.tag}</span>`:""}</button><h3>${p.n}</h3><div class="meta">${p.t} · ${p.s=="half"?"Half":"Full"} sleeve</div><div class="row"><span class="price">${fmt(p.p)}</span><button class="add" data-q="${p.k}">Choose size</button></div></article>`).join("");
+}
+function bag(){
+ const n=cart.reduce((a,b)=>a+b.q,0);$("#cnt").textContent=n;
+ $("#items").innerHTML=cart.length?cart.map((c,j)=>{const p=P[c.k];return `<div class="it"><img src="${img(p.i)}" alt=""><div><b>${p.n}</b><span>Size ${c.s}</span><div class="qty"><button data-d="${j}" aria-label="Less">−</button>${c.q}<button data-u="${j}" aria-label="More">+</button></div></div><strong>${fmt(p.p*c.q)}</strong></div>`}).join(""):`<p class="empty">Your bag is empty. Find a print you love.</p>`;
+ $("#sub").textContent=fmt(cart.reduce((a,c)=>a+P[c.k].p*c.q,0));$("#coMsg").textContent="";save();
+}
+let sel=null;
+function qv(k){
+ const p=P[k];sel=null;const g=p.x?[p.i,p.x]:[p.i];
+ $("#qb").innerHTML=`<img id="qimg" src="${img(p.i)}" alt="${p.n} shirt"><div class="qi"><span class="meta" style="color:var(--red);font-weight:700">${C.find(c=>c[0]==p.c)[1]}</span><h3>${p.n}</h3><div class="price" style="font-size:24px">${fmt(p.p)}</div><p>${p.t}, printed on breathable 100% cotton. ${p.s=="half"?"Half sleeves":"Full sleeves that roll up neatly"}, a spread collar and wooden buttons. Gentle hand wash; colours soften beautifully over time.</p>${g.length>1?`<div style="display:flex;gap:8px;margin-bottom:12px">${g.map(i=>`<button data-im="${i}" style="padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;width:64px;height:84px;background:none"><img src="${img(i)}" alt="Alternate view" style="width:100%;height:100%;object-fit:cover"></button>`).join("")}</div>`:""}<b>Size</b><div class="sizes">${["S","M","L","XL","XXL","3XL"].map(s=>`<button data-s="${s}" aria-pressed="false">${s}</button>`).join("")}</div><button class="btn" id="qadd" style="width:100%">Add to bag</button><p style="font-size:14px">Free hotel delivery within Udaipur · Ships worldwide in 5–9 days</p></div><button class="x" id="qx" aria-label="Close">×</button>`;
+ $("#qadd").onclick=()=>{if(!sel){toast("Pick a size first");return}const f=cart.find(c=>c.k==k&&c.s==sel);f?f.q++:cart.push({k,s:sel,q:1});bag();close();toast(`${p.n} (${sel}) added to bag`)};
+ $("#qv").classList.add("on");$("#ov").classList.add("on");$("#qx").focus();
+}
+function close(){$("#qv").classList.remove("on");$("#drawer").classList.remove("on");$("#ov").classList.remove("on")}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button,[data-c]");if(!t)return;
+ if(t.dataset.c){cat=t.dataset.c;document.querySelectorAll("#chips button").forEach(b=>b.setAttribute("aria-pressed",b==t));grid()}
+ else if(t.dataset.q!=null)qv(+t.dataset.q);
+ else if(t.dataset.s){sel=t.dataset.s;document.querySelectorAll(".sizes button").forEach(b=>b.setAttribute("aria-pressed",b==t))}
+ else if(t.dataset.im)$("#qimg").src=img(t.dataset.im);
+ else if(t.dataset.u){cart[+t.dataset.u].q++;bag()}
+ else if(t.dataset.d){const j=+t.dataset.d;if(--cart[j].q<1)cart.splice(j,1);bag()}
+ else if(t.id=="qx"||t.id=="cx")close();
+ else if(t.id=="cartBtn"){$("#drawer").classList.add("on");$("#ov").classList.add("on");$("#cx").focus()}
+ else if(t.id=="co")$("#coMsg").textContent=cart.length?"This is a demo store, so checkout is switched off. In the live site, guests would pay by card or UPI and choose hotel delivery or shipping.":"Add something to your bag first.";
+});
+$("#ov").onclick=close;$("#qv").onclick=e=>{if(e.target.id=="qv")close()};
+document.addEventListener("keydown",e=>{if(e.key=="Escape")close()});
+$("#cur").onchange=e=>{cur=e.target.value;grid();bag()};
+$("#sort").onchange=e=>{sort=e.target.value;grid()};
+$("#nt").onsubmit=e=>{e.preventDefault();$("#ntMsg").textContent="Thanks! In the live site we'd email you at launch (demo only, nothing was sent).";$("#ntMail").value=""};
+grid();bag();
+}
+</script>
+</body>
+</html>
